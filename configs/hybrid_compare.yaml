@@ -1,0 +1,8 @@
+# Situate pruning against efficient-by-design hybrids at equal real latency.
+model: levit_128
+data_root: /data/imagenet100
+num_classes: 100
+batch: 1
+device: cuda
+backends: [eager, trt_onnx]
+precisions: [fp16, int8]

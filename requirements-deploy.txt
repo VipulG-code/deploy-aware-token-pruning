@@ -1,0 +1,8 @@
+# Deployment extras — install AFTER matching to your CUDA/TensorRT version.
+# On WSL2 + RTX 3060, a common working combination is CUDA 12.x with the
+# matching TensorRT wheel. Verify with `nvidia-smi` and the TRT release notes.
+onnx>=1.15
+onnxruntime-gpu>=1.17
+tensorrt>=8.6          # or 10.x; match your CUDA
+pycuda>=2024.1
+# torch-tensorrt>=2.1  # optional second export path

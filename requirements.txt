@@ -1,0 +1,19 @@
+# Core
+torch>=2.1
+torchvision>=0.16
+timm>=0.9.12
+numpy>=1.24
+pyyaml>=6.0
+
+# Measurement
+fvcore>=0.1.5          # FLOPs (preferred)
+ptflops>=0.7           # FLOPs (fallback)
+matplotlib>=3.7        # plotting
+
+# Deployment (install the versions matching YOUR CUDA / TensorRT)
+# These are intentionally NOT pinned; install per your RTX 3060 + CUDA setup.
+#   tensorrt
+#   pycuda            # for the ONNX->TRT Builder API path
+#   onnx
+#   onnxruntime-gpu
+#   torch-tensorrt    # for the torch-tensorrt path

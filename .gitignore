@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+engines/
+ckpt/
+results/*.json
+results/figs/
+*.onnx
+*.engine
+*.cache

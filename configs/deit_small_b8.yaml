@@ -1,0 +1,14 @@
+# Secondary: batch 8. Tail effect weaker; lets you show the regime where
+# pruning behaves more like the FLOPs story predicts.
+model: deit_small
+data_root: /data/imagenet100
+num_classes: 100
+batch: 8
+device: cuda
+backends: [eager, trt_onnx]
+precisions: [fp16, int8]
+prune_layer: 3
+tome_r: [8, 12, 16]
+single_R: [60, 100, 140]
+warmup: 30
+iters: 200

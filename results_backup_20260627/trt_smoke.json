@@ -1,0 +1,47 @@
+{
+  "model": "deit_small",
+  "batch": 1,
+  "img_size": 224,
+  "total_tokens": 198,
+  "protected": 2,
+  "prune_layer": 3,
+  "device": "cuda",
+  "configs": [
+    {
+      "label": "baseline",
+      "method": "none",
+      "param": 0,
+      "gflops": 4.271649024,
+      "accuracy": {
+        "top1": 95.625,
+        "top5": 99.375,
+        "n": 160
+      },
+      "trt_onnx_fp16": {
+        "median_ms": 2.3480000495910645,
+        "min_ms": 0.974560022354126,
+        "p95_ms": 4.051136016845703,
+        "iters": 200,
+        "batch": 1
+      }
+    },
+    {
+      "label": "single_R100",
+      "method": "single_layer",
+      "param": 100,
+      "gflops": 2.897104512,
+      "accuracy": {
+        "top1": 96.25,
+        "top5": 99.375,
+        "n": 160
+      },
+      "trt_onnx_fp16": {
+        "median_ms": 1.113759994506836,
+        "min_ms": 1.0207680463790894,
+        "p95_ms": 1.204800009727478,
+        "iters": 200,
+        "batch": 1
+      }
+    }
+  ]
+}

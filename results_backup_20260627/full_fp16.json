@@ -1,0 +1,182 @@
+{
+  "model": "deit_small",
+  "batch": 1,
+  "img_size": 224,
+  "total_tokens": 198,
+  "protected": 2,
+  "prune_layer": 3,
+  "device": "cuda",
+  "configs": [
+    {
+      "label": "baseline",
+      "method": "none",
+      "param": 0,
+      "gflops": 4.271649024,
+      "accuracy": {
+        "top1": 85.0,
+        "top5": 98.75,
+        "n": 2560
+      },
+      "eager_fp16": {
+        "median_ms": 5.035439968109131,
+        "mean_ms": 6.506598269462585,
+        "iqr_ms": 0.3247361183166504,
+        "min_ms": 4.842495918273926,
+        "p95_ms": 13.07744026184082,
+        "iters": 1000,
+        "batch": 1
+      },
+      "trt_onnx_fp16": {
+        "median_ms": 1.0245440006256104,
+        "min_ms": 0.8908479809761047,
+        "p95_ms": 1.4559999704360962,
+        "iters": 1000,
+        "batch": 1
+      }
+    },
+    {
+      "label": "tome_r8",
+      "method": "tome",
+      "param": 8,
+      "gflops": 4.157234432,
+      "accuracy": {
+        "top1": 84.9609375,
+        "top5": 98.9453125,
+        "n": 2560
+      },
+      "eager_fp16": {
+        "median_ms": 12.387328147888184,
+        "mean_ms": 15.267191705703736,
+        "iqr_ms": 0.21692752838134766,
+        "min_ms": 12.097536087036133,
+        "p95_ms": 34.553855895996094,
+        "iters": 1000,
+        "batch": 1
+      },
+      "trt_onnx_error": "ONNX does not support mean reduction for scatter_reduce"
+    },
+    {
+      "label": "tome_r12",
+      "method": "tome",
+      "param": 12,
+      "gflops": 3.571194624,
+      "accuracy": {
+        "top1": 84.8046875,
+        "top5": 98.671875,
+        "n": 2560
+      },
+      "eager_fp16": {
+        "median_ms": 13.31507158279419,
+        "mean_ms": 21.53175472164154,
+        "iqr_ms": 20.42572784423828,
+        "min_ms": 12.431360244750977,
+        "p95_ms": 36.087806701660156,
+        "iters": 1000,
+        "batch": 1
+      },
+      "trt_onnx_error": "ONNX does not support mean reduction for scatter_reduce"
+    },
+    {
+      "label": "tome_r16",
+      "method": "tome",
+      "param": 16,
+      "gflops": 2.985425408,
+      "accuracy": {
+        "top1": 82.7734375,
+        "top5": 98.1640625,
+        "n": 2560
+      },
+      "eager_fp16": {
+        "median_ms": 12.800000190734863,
+        "mean_ms": 14.867131935119628,
+        "iqr_ms": 0.2539520263671875,
+        "min_ms": 12.451680183410645,
+        "p95_ms": 35.22969436645508,
+        "iters": 1000,
+        "batch": 1
+      },
+      "trt_onnx_error": "ONNX does not support mean reduction for scatter_reduce"
+    },
+    {
+      "label": "single_R60",
+      "method": "single_layer",
+      "param": 60,
+      "gflops": 3.464641152,
+      "accuracy": {
+        "top1": 85.078125,
+        "top5": 98.7890625,
+        "n": 2560
+      },
+      "eager_fp16": {
+        "median_ms": 5.711375951766968,
+        "mean_ms": 6.491413726329803,
+        "iqr_ms": 0.14352035522460938,
+        "min_ms": 5.524479866027832,
+        "p95_ms": 11.290752410888672,
+        "iters": 1000,
+        "batch": 1
+      },
+      "trt_onnx_fp16": {
+        "median_ms": 1.2261439561843872,
+        "min_ms": 1.0324480533599854,
+        "p95_ms": 3.4186880588531494,
+        "iters": 1000,
+        "batch": 1
+      }
+    },
+    {
+      "label": "single_R100",
+      "method": "single_layer",
+      "param": 100,
+      "gflops": 2.897104512,
+      "accuracy": {
+        "top1": 84.53125,
+        "top5": 98.6328125,
+        "n": 2560
+      },
+      "eager_fp16": {
+        "median_ms": 5.747728109359741,
+        "mean_ms": 7.320385374069214,
+        "iqr_ms": 0.3277440071105957,
+        "min_ms": 5.547008037567139,
+        "p95_ms": 14.518272399902344,
+        "iters": 1000,
+        "batch": 1
+      },
+      "trt_onnx_fp16": {
+        "median_ms": 1.955072045326233,
+        "min_ms": 1.6238399744033813,
+        "p95_ms": 5.210879802703857,
+        "iters": 1000,
+        "batch": 1
+      }
+    },
+    {
+      "label": "single_R140",
+      "method": "single_layer",
+      "param": 140,
+      "gflops": 2.329567872,
+      "accuracy": {
+        "top1": 82.6171875,
+        "top5": 97.9296875,
+        "n": 2560
+      },
+      "eager_fp16": {
+        "median_ms": 11.050496101379395,
+        "mean_ms": 9.201441958427429,
+        "iqr_ms": 5.880928039550781,
+        "min_ms": 5.606400012969971,
+        "p95_ms": 14.919679641723633,
+        "iters": 1000,
+        "batch": 1
+      },
+      "trt_onnx_fp16": {
+        "median_ms": 1.9256960153579712,
+        "min_ms": 1.4919359683990479,
+        "p95_ms": 4.935647964477539,
+        "iters": 1000,
+        "batch": 1
+      }
+    }
+  ]
+}

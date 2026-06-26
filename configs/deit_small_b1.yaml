@@ -1,0 +1,14 @@
+# Primary experiment: DeiT-Small, single-image (batch 1) — the regime where
+# the GPU tail effect bites hardest and pruning most often backfires.
+model: deit_small
+data_root: /data/imagenet100   # set to your ImageNet-100 path
+num_classes: 100
+batch: 1
+device: cuda
+backends: [eager, trt_onnx]
+precisions: [fp16, int8]
+prune_layer: 3          # ~25% depth, matches Eliopoulos et al. for DeiT
+tome_r: [8, 12, 16]
+single_R: [60, 100, 140]
+warmup: 30
+iters: 200
