@@ -34,6 +34,8 @@ SUPPORTED = {
     # name -> (timm_id, img_size, has_dist_token)
     "deit_small": ("deit_small_distilled_patch16_224", 224, True),
     "deit_small_nodist": ("deit_small_patch16_224", 224, False),
+    "vit_base": ("vit_base_patch16_224", 224, False),
+    "vit_small": ("vit_small_patch16_224", 224, False),
     "levit_128": ("levit_128.fb_dist_in1k", 224, False),   # hybrid baseline
     "mobilevit_s": ("mobilevit_s.cvnets_in1k", 256, False),  # hybrid baseline
 }
